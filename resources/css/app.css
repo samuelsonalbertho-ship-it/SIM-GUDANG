@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --sim-bg: #F4F5F7;
+    --sim-surface: #FFFFFF;
+    --sim-sidebar: #18181B;
+    --sim-text: #111827;
+    --sim-text-muted: #6B7280;
+    --sim-border: #E5E7EB;
+    --sim-border-subtle: #F0F1F3;
+    --sim-primary: #111111;
+    --sim-primary-hover: #27272A;
+    --sim-danger: #DC2626;
+    --sim-focus: #93C5FD;
+    --sim-overlay: rgba(17, 24, 39, 0.5);
+    --radius-control: 6px;
+    --radius-card: 10px;
+    --radius-modal: 12px;
+}
+
+@layer base {
+    html {
+        font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        color: var(--sim-text);
+        background-color: var(--sim-bg);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        background-color: var(--sim-bg);
+        color: var(--sim-text);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+        outline: 2px solid var(--sim-focus);
+        outline-offset: 1px;
+    }
+}
+
+@layer components {
+    .sim-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 10px;
+    }
+
+    .sim-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 36px;
+        padding: 0.5rem 0.875rem;
+        border-radius: 6px;
+        background-color: #111111;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 500;
+        transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .sim-btn-primary:hover:not(:disabled) {
+        background-color: #27272A;
+    }
+    .sim-btn-primary:disabled {
+        background-color: #E5E7EB;
+        color: #9CA3AF;
+        cursor: not-allowed;
+    }
+
+    .sim-btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 36px;
+        padding: 0.5rem 0.875rem;
+        border-radius: 6px;
+        background-color: #FFFFFF;
+        color: #111827;
+        border: 1px solid #D1D5DB;
+        font-size: 13px;
+        font-weight: 500;
+        transition: background-color 150ms ease-out, border-color 150ms ease-out;
+    }
+    .sim-btn-secondary:hover:not(:disabled) {
+        background-color: #F9FAFB;
+    }
+    .sim-btn-secondary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .sim-btn-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        min-height: 36px;
+        padding: 0.5rem 0.875rem;
+        border-radius: 6px;
+        background-color: #DC2626;
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 500;
+        transition: background-color 150ms ease-out;
+    }
+    .sim-btn-danger:hover:not(:disabled) {
+        background-color: #B91C1C;
+    }
+    .sim-btn-danger:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .sim-btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        min-height: 30px;
+        padding: 0.25rem 0.625rem;
+        border-radius: 6px;
+        background-color: #FFFFFF;
+        color: #374151;
+        border: 1px solid #E5E7EB;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .sim-btn-action:hover {
+        background-color: #F3F4F6;
+    }
+
+    .sim-btn-action-danger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        min-height: 30px;
+        padding: 0.25rem 0.625rem;
+        border-radius: 6px;
+        background-color: #FFFFFF;
+        color: #6B7280;
+        border: 1px solid #E5E7EB;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background-color 150ms ease-out, color 150ms ease-out, border-color 150ms ease-out;
+    }
+    .sim-btn-action-danger:hover {
+        background-color: #FEF2F2;
+        color: #DC2626;
+        border-color: #FECACA;
+    }
+
+    .sim-input {
+        width: 100%;
+        min-height: 36px;
+        border-radius: 6px;
+        border: 1px solid #D1D5DB;
+        background-color: #FFFFFF;
+        padding: 0.375rem 0.75rem;
+        font-size: 13px;
+        color: #111827;
+        transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    .sim-input::placeholder {
+        color: #9CA3AF;
+    }
+    .sim-input:focus {
+        border-color: #111111;
+        box-shadow: 0 0 0 2px #93C5FD;
+        outline: none;
+    }
+
+    .sim-select {
+        min-height: 36px;
+        border-radius: 6px;
+        border: 1px solid #D1D5DB;
+        background-color: #FFFFFF;
+        padding: 0.375rem 0.75rem;
+        font-size: 13px;
+        color: #111827;
+        transition: border-color 150ms ease-out, box-shadow 150ms ease-out;
+    }
+    .sim-select:focus {
+        border-color: #111111;
+        box-shadow: 0 0 0 2px #93C5FD;
+        outline: none;
+    }
+
+    .sim-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 500;
+        color: #374151;
+        margin-bottom: 0.375rem;
+    }
+
+    .sim-table {
+        min-width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .sim-thead {
+        background-color: #F9FAFB;
+        border-bottom: 1px solid #E5E7EB;
+    }
+
+    .sim-th {
+        padding: 0.625rem 1rem;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6B7280;
+        white-space: nowrap;
+    }
+
+    .sim-th-right {
+        padding: 0.625rem 1rem;
+        text-align: right;
+        font-size: 12px;
+        font-weight: 600;
+        color: #6B7280;
+        white-space: nowrap;
+    }
+
+    .sim-tbody {
+        background-color: #FFFFFF;
+    }
+    .sim-tbody > tr + tr {
+        border-top: 1px solid #F0F1F3;
+    }
+
+    .sim-tr {
+        transition: background-color 150ms ease-out;
+    }
+    .sim-tr:hover {
+        background-color: #F9FAFB;
+    }
+
+    .sim-td {
+        padding: 0.5rem 1rem;
+        height: 44px;
+        font-size: 13px;
+        color: #111827;
+        vertical-align: middle;
+    }
+
+    .sim-td-num {
+        padding: 0.5rem 1rem;
+        height: 44px;
+        font-size: 13px;
+        color: #111827;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .sim-skeleton {
+        border-radius: 6px;
+        background-color: rgba(229, 231, 235, 0.7);
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+}
+
+/* Pagination override for Laravel Tailwind paginator */
+nav[role="navigation"] span[aria-current="page"] > span {
+    background-color: #111111 !important;
+    border-color: #111111 !important;
+    color: #FFFFFF !important;
+    border-radius: 6px !important;
+}
+
+nav[role="navigation"] a,
+nav[role="navigation"] span > span {
+    border-radius: 6px !important;
+    font-size: 13px !important;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+@media print {
+    .no-print,
+    aside,
+    header {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+    main {
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+    table {
+        page-break-inside: auto;
+    }
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+}
